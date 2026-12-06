@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drug Effects: A Plain-Language Guide</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--text:#1f2421;--muted:#5d655f;--accent:#2f6f5e;--accent-soft:#e0eee9;--warn:#fff1e0;--warn-text:#8a4b08;--border:#dcdad2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a18;--card:#212623;--text:#ecefec;--muted:#a3ada6;--accent:#6fc2a8;--accent-soft:#25362f;--warn:#3a2c19;--warn-text:#f0be80;--border:#343b37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171a18;--card:#212623;--text:#ecefec;--muted:#a3ada6;--accent:#6fc2a8;--accent-soft:#25362f;--warn:#3a2c19;--warn-text:#f0be80;--border:#343b37;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--muted);margin:0 0 24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.tabs button{border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font-size:.9rem;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
+.card h2{margin:0 0 4px;font-size:1.5rem}
+.eg{color:var(--muted);margin:0 0 16px;font-style:italic}
+h3{font-family:system-ui,sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:18px 0 6px}
+ul{margin:0;padding-left:20px}
+.alert{background:var(--warn);color:var(--warn-text);border-radius:8px;padding:12px 14px;margin-top:18px;font-family:system-ui,sans-serif;font-size:.92rem}
+.note{margin-top:28px;padding:16px;background:var(--accent-soft);border-radius:10px;font-size:.95rem}
+.note a{color:var(--accent)}
+footer{margin-top:24px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Drug Effects: A Plain-Language Guide</h1>
+<p class="lead">An overview of how common groups of drugs affect the body and mind, and the warning signs that mean someone needs help. Choose a category below.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Drug categories"></div>
+<div class="card" id="content" aria-live="polite"></div>
+<div class="note">
+<strong>Mixing substances is especially dangerous.</strong> Combining depressants (alcohol, opioids, sedatives) is a leading cause of fatal overdose. For non-judgmental harm-reduction information, see <a href="https://dancesafe.org" target="_blank" rel="noopener">DanceSafe</a>, <a href="https://tripsit.me" target="_blank" rel="noopener">TripSit</a> or <a href="https://psychonautwiki.org" target="_blank" rel="noopener">PsychonautWiki</a>.
+</div>
+<footer>For general education only, not medical advice. If you or someone you know is struggling with substance use, a doctor, pharmacist or local addiction service can help.</footer>
+</div>
+<script>
+var data=[
+{name:"Stimulants",eg:"Caffeine, nicotine, cocaine, amphetamines, methamphetamine",
+short:["Increased energy, alertness and talkativeness","Faster heart rate and higher blood pressure","Reduced appetite and sleep","Anxiety, restlessness or irritability"],
+long:["Heart and blood-vessel damage","Insomnia, weight loss and dental problems","Anxiety, paranoia and mood swings","Strong psychological dependence; a crash of fatigue and low mood after use"],
+emergency:"Chest pain, severe headache, very high body temperature, seizures, confusion or extreme agitation."},
+{name:"Depressants",eg:"Alcohol, benzodiazepines (e.g. diazepam), barbiturates, sleeping pills",
+short:["Relaxation and lowered inhibitions","Slurred speech, poor coordination and slowed reaction time","Drowsiness and memory gaps","Slowed breathing at higher amounts"],
+long:["Liver, heart and brain damage (especially with alcohol)","Physical dependence; withdrawal from alcohol or benzodiazepines can cause seizures and can be life-threatening","Depression and memory problems"],
+emergency:"Cannot be woken, slow or irregular breathing, blue lips, vomiting while unconscious, or seizures. Never leave someone who has passed out alone."},
+{name:"Opioids",eg:"Heroin, morphine, codeine, fentanyl, tramadol, oxycodone",
+short:["Pain relief and a drowsy sense of calm","Nausea, itching and constipation","Pinpoint pupils","Slowed breathing, which is the main cause of death"],
+long:["Rapid tolerance and strong physical dependence","Painful withdrawal (not usually fatal, but very distressing)","Higher overdose risk after a break, because tolerance drops","Illicit supplies may contain fentanyl, which is extremely potent"],
+emergency:"Unresponsive, very slow or stopped breathing, gurgling sounds, blue lips. Call emergency services right away. Naloxone, where available, can reverse an opioid overdose."},
+{name:"Cannabis",eg:"Marijuana, hashish, edibles, synthetic cannabinoids",
+short:["Relaxation, altered perception of time, increased appetite","Red eyes, dry mouth, faster heart rate","Impaired memory, attention and driving ability","Anxiety or paranoia in some people"],
+long:["Regular heavy use can affect memory and motivation, especially in teenagers","Lung irritation when smoked","Dependence in a minority of users","Possible link to psychosis in people who are vulnerable"],
+emergency:"Severe panic, confusion, repeated vomiting, or psychotic symptoms. Synthetic cannabinoids (e.g. \u201cspice\u201d) are far less predictable and can cause seizures."},
+{name:"Hallucinogens",eg:"LSD, psilocybin mushrooms, mescaline, ketamine, PCP",
+short:["Altered perception, vivid visuals, changed sense of self","Dilated pupils, raised heart rate and temperature","Intense emotions, from euphoria to fear","Ketamine and PCP can cause numbness and detachment from the body"],
+long:["Lingering perceptual changes in a small number of people","Can trigger or worsen mental illness in those predisposed","Ketamine can damage the bladder with repeated use","Unsafe behaviour while perception is altered"],
+emergency:"Extreme panic or aggression, dangerous overheating, seizures, or thoughts of self-harm. Stay with the person in a calm, quiet place and seek medical help."}
+];
+var tabs=document.getElementById("tabs"),box=document.getElementById("content");
+function list(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function show(i){
+var d=data[i];
+Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+box.innerHTML="<h2>"+d.name+"</h2><p class=\"eg\">Examples: "+d.eg+"</p><h3>Short-term effects</h3>"+list(d.short)+"<h3>Longer-term risks</h3>"+list(d.long)+"<div class=\"alert\"><strong>Seek emergency help for:</strong> "+d.emergency+"</div>";
+}
+data.forEach(function(d,i){var b=document.createElement("button");b.textContent=d.name;b.setAttribute("aria-pressed","false");b.onclick=function(){show(i)};tabs.appendChild(b)});
+show(0);
+</script>
+</body>
+</html>
